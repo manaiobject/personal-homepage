@@ -1,0 +1,728 @@
+/* ============================================================
+   NickMa — 个人刊物 Personal Publication
+   设计系统:杂志感(Editorial)
+   字体:Fraunces(刊物衬线)/ Archivo(正文)/ 等宽(刊头标注)
+   主色:纸面白 + 墨黑 + 克莱因蓝
+   ============================================================ */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --paper: #f6f5f1;
+  --paper-raise: #fdfcfa;
+  --ink: #17181c;
+  --ink-soft: #5b5c63;
+  --accent: #2433d0;          /* 克莱因蓝 */
+  --accent-soft: #2433d01a;
+  --line: rgba(23, 24, 28, 0.16);
+  --line-strong: rgba(23, 24, 28, 0.55);
+
+  --font-display: "Fraunces", "Songti SC", "STSong", "SimSun", serif;
+  --font-body: "Archivo", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --max-w: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+[data-theme="dark"] {
+  --paper: #141519;
+  --paper-raise: #1c1d23;
+  --ink: #ebe9e3;
+  --ink-soft: #9b9ca4;
+  --accent: #7c89ff;
+  --accent-soft: #7c89ff21;
+  --line: rgba(235, 233, 227, 0.18);
+  --line-strong: rgba(235, 233, 227, 0.6);
+}
+
+/* 跟随系统偏好(未手动切换时) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --paper: #141519;
+    --paper-raise: #1c1d23;
+    --ink: #ebe9e3;
+    --ink-soft: #9b9ca4;
+    --accent: #7c89ff;
+    --accent-soft: #7c89ff21;
+    --line: rgba(235, 233, 227, 0.18);
+    --line-strong: rgba(235, 233, 227, 0.6);
+  }
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ---------- Masthead 刊头 ---------- */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0.85rem var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.masthead__brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.masthead__dot {
+  color: var(--accent);
+}
+
+.masthead__nav {
+  display: flex;
+  gap: 1.4rem;
+  margin-inline: auto;
+}
+
+.masthead__nav a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+  transition: color 0.2s ease;
+}
+
+.masthead__nav a:hover {
+  color: var(--accent);
+}
+
+.masthead__meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.masthead__issue {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.theme-toggle {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg);
+  border-color: var(--accent);
+}
+
+.theme-toggle__icon {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--ink);
+  /* 半月形:深浅色的隐喻 */
+  clip-path: polygon(0 0, 55% 0, 55% 100%, 0 100%);
+}
+
+/* ---------- Hero 封面 ---------- */
+.hero {
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.hero__inner {
+  position: relative;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(4rem, 10vw, 8rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.98;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.hero__name {
+  font-size: clamp(3.6rem, 13vw, 9.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.hero__role {
+  font-size: clamp(1.6rem, 4.6vw, 3.2rem);
+  font-weight: 300;
+  color: var(--ink-soft);
+}
+
+.hero__role em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* 竖排定位语 —— 本站视觉签名 */
+.hero__tagline {
+  position: absolute;
+  top: clamp(4rem, 10vw, 8rem);
+  right: var(--gutter);
+  writing-mode: vertical-rl;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  letter-spacing: 0.55em;
+  color: var(--ink);
+  border-left: 1px solid var(--line-strong);
+  padding-left: 1rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.9rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn--ghost:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.hero__footline {
+  margin-top: clamp(3rem, 7vw, 5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+.hero__rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- Section 公共 ---------- */
+.section {
+  border-bottom: 1px solid var(--line);
+}
+
+.section--alt {
+  background: var(--paper-raise);
+}
+
+.section__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  margin-bottom: clamp(2.2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1rem;
+}
+
+.section__folio {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.section__title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-soft);
+  font-size: 0.72em;
+  margin-left: 0.4rem;
+}
+
+/* ---------- About ---------- */
+.about__grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.about__intro {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+  font-weight: 350;
+  line-height: 1.6;
+  max-width: 46ch;
+}
+
+.about__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+}
+
+.about__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+.about__col p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Projects ---------- */
+.projects {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+/* 偶数项目左右互换,形成杂志跨页节奏 */
+.project:nth-child(even) .project__cover-link {
+  order: 2;
+}
+
+.project__cover-link {
+  display: block;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project__cover-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+}
+
+.project__index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.project__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  font-weight: 500;
+  margin: 0.5rem 0 0.8rem;
+}
+
+.project__desc {
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.project__tags {
+  list-style: none;
+  padding: 0;
+  margin: 1.1rem 0 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project__tags li {
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.project__link {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.15rem;
+  color: var(--accent);
+  transition: opacity 0.2s ease;
+}
+
+.project__link:hover {
+  opacity: 0.7;
+}
+
+/* ---------- CSS 封面视觉(无图片占位) ---------- */
+.cover {
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-raise);
+}
+
+.cover::before,
+.cover::after {
+  content: "";
+  position: absolute;
+}
+
+/* clawphone:圆角矩形“机身” + 同心弧线 */
+.cover--clawphone {
+  background:
+    radial-gradient(circle at 78% 20%, var(--accent-soft), transparent 55%),
+    var(--paper-raise);
+}
+
+.cover--clawphone::before {
+  inset: 18% 32%;
+  border: 1.5px solid var(--ink);
+  border-radius: 1.6rem;
+}
+
+.cover--clawphone::after {
+  width: 38%;
+  aspect-ratio: 1;
+  left: 31%;
+  top: 26%;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 0 38%);
+}
+
+/* Task card:层叠卡片 */
+.cover--taskcard {
+  background:
+    linear-gradient(165deg, transparent 60%, var(--accent-soft)),
+    var(--paper-raise);
+}
+
+.cover--taskcard::before {
+  inset: 24% 26% 30% 22%;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 0.6rem;
+  box-shadow:
+    0.9rem 0.9rem 0 -1.5px var(--paper-raise),
+    0.9rem 0.9rem 0 0 var(--ink-soft),
+    1.8rem 1.8rem 0 -1.5px var(--paper-raise),
+    1.8rem 1.8rem 0 0 var(--line-strong);
+}
+
+.cover--taskcard::after {
+  left: 28%;
+  top: 33%;
+  width: 26%;
+  height: 0;
+  border-top: 1.5px solid var(--accent);
+  box-shadow:
+    0 0.9rem 0 0 var(--line-strong),
+    0 1.8rem 0 0 var(--line-strong);
+}
+
+/* remote Agent:轨道与信号点 */
+.cover--agent {
+  background:
+    radial-gradient(circle at 30% 75%, var(--accent-soft), transparent 50%),
+    var(--paper-raise);
+}
+
+.cover--agent::before {
+  width: 52%;
+  aspect-ratio: 1;
+  left: 24%;
+  top: 17%;
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: 50%;
+}
+
+.cover--agent::after {
+  width: 1.1rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  left: calc(24% + 26% - 0.55rem);
+  top: calc(17% - 0.55rem + 1px);
+  box-shadow: 0 0 0 0.55rem var(--accent-soft);
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.skills li {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  padding: 0.55rem 1.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.skills li:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.contact__cta {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-weight: 350;
+  line-height: 1.55;
+}
+
+.contact__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.contact__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact__list li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.contact__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  min-width: 4.5rem;
+}
+
+.contact__list a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  word-break: break-all;
+}
+
+.contact__list a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.contact__placeholder {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ---------- Footer ---------- */
+.footer__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 2rem var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.footer__colophon {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- 滚动浮现动效(轻量) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 无 JS 时保证内容可见 */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .project__cover-link,
+  .theme-toggle {
+    transition: none;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .project,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .project:nth-child(even) .project__cover-link {
+    order: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .masthead__inner {
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    padding-block: 0.7rem;
+  }
+
+  .masthead__nav {
+    order: 3;
+    width: 100%;
+    margin-inline: 0;
+    gap: 1.1rem;
+  }
+
+  .masthead__issue {
+    display: none;
+  }
+
+  .hero__tagline {
+    position: static;
+    writing-mode: horizontal-tb;
+    border-left: none;
+    border-top: 1px solid var(--line-strong);
+    padding: 1.2rem 0 0;
+    margin-top: 2rem;
+    letter-spacing: 0.4em;
+  }
+}

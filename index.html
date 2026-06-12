@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NickMa — AI UX Designer。用设计链接万物。作品:clawphone、Task card、remote Agent。" />
+  <title>NickMa — AI UX Designer</title>
+
+  <!-- 字体:Fraunces(刊物衬线)+ Archivo(正文无衬线) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Archivo:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- 注意:全部使用相对路径,保证 GitHub Pages 子路径部署正常 -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>✳</text></svg>" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ✏️ 个人信息集中区(SITE CONFIG)
+       绝大部分需要修改的内容都在页面各处标有「✏️ 可改」注释。
+       搜索 "✏️" 即可找到全部待替换内容。详见 README.md。
+       ============================================================ -->
+
+  <!-- 顶部刊头 Masthead -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="masthead__brand" href="#top">NickMa<span class="masthead__dot">.</span></a>
+      <nav class="masthead__nav" aria-label="主导航">
+        <a href="#about">关于</a>
+        <a href="#projects">作品</a>
+        <a href="#skills">能力</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <div class="masthead__meta">
+        <span class="masthead__issue">ISSUE 01 · 2026</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换深浅色模式">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO:刊物封面 ================= -->
+    <section class="hero" aria-label="封面">
+      <div class="hero__inner">
+        <p class="hero__eyebrow reveal">A PERSONAL PUBLICATION ON DESIGN &amp; AI</p>
+
+        <h1 class="hero__title reveal">
+          <!-- ✏️ 可改:展示名 -->
+          <span class="hero__name">NickMa</span>
+          <span class="hero__role"><em>AI UX</em> Designer</span>
+        </h1>
+
+        <!-- ✏️ 可改:一句话定位(竖排,是本站的视觉签名) -->
+        <p class="hero__tagline reveal" lang="zh-CN">用设计链接万物</p>
+
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#projects">查看作品</a>
+          <a class="btn btn--ghost" href="#contact">联系我</a>
+        </div>
+
+        <div class="hero__footline reveal" aria-hidden="true">
+          <span>DESIGN</span><span>·</span><span>AI</span><span>·</span><span>EXPERIENCE</span>
+          <span class="hero__rule"></span>
+          <span>P.01 — 封面</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="section__inner">
+        <header class="section__head reveal">
+          <span class="section__folio">P.02</span>
+          <h2 class="section__title">关于 <em>About</em></h2>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__lead reveal">
+            <!-- ✏️ 可改:个人介绍 -->
+            <p class="about__intro">
+              我是 NickMa,一名 AI UX 设计师。我相信设计是连接技术与人的语言——
+              在模型能力快速演进的当下,真正稀缺的是把能力翻译成体验的人。
+            </p>
+          </div>
+          <div class="about__cols">
+            <div class="about__col reveal">
+              <h3 class="about__label">当前关注</h3>
+              <!-- ✏️ 可改 -->
+              <p>AI Agent 的交互范式、人机协作界面,以及 AIGC 在产品设计流程中的落地方式。</p>
+            </div>
+            <div class="about__col reveal">
+              <h3 class="about__label">工作方式</h3>
+              <!-- ✏️ 可改 -->
+              <p>从真实问题出发,用原型代替争论;保持克制的视觉语言,让信息层级替界面说话。</p>
+            </div>
+            <div class="about__col reveal">
+              <h3 class="about__label">设计理念</h3>
+              <!-- ✏️ 可改 -->
+              <p>好的 AI 产品应该像一位可靠的合作者:能力强,边界清楚,沟通方式让人安心。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS:特辑 ================= -->
+    <section class="section section--alt" id="projects">
+      <div class="section__inner">
+        <header class="section__head reveal">
+          <span class="section__folio">P.03</span>
+          <h2 class="section__title">特辑 <em>Projects</em></h2>
+        </header>
+
+        <div class="projects">
+
+          <!-- ✏️ 可改:项目一 -->
+          <article class="project reveal">
+            <a class="project__cover-link" href="#" aria-label="clawphone 项目详情(链接待补充)">
+              <div class="cover cover--clawphone" role="img" aria-label="clawphone 封面视觉"></div>
+            </a>
+            <div class="project__body">
+              <span class="project__index">Feature 01</span>
+              <h3 class="project__title">clawphone</h3>
+              <p class="project__desc">
+                一次关于 AI 硬件交互的概念探索:当手机成为 Agent 的身体,
+                界面应该如何重新被定义。<!-- ✏️ 可改:项目简介 -->
+              </p>
+              <ul class="project__tags" aria-label="项目标签">
+                <li>AI 硬件</li><li>交互原型</li><li>概念设计</li>
+              </ul>
+              <!-- ✏️ 可改:把 href="#" 换成项目链接(Behance / Notion 等) -->
+              <a class="project__link" href="#">查看项目 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- ✏️ 可改:项目二 -->
+          <article class="project reveal">
+            <a class="project__cover-link" href="#" aria-label="Task card 项目详情(链接待补充)">
+              <div class="cover cover--taskcard" role="img" aria-label="Task card 封面视觉"></div>
+            </a>
+            <div class="project__body">
+              <span class="project__index">Feature 02</span>
+              <h3 class="project__title">Task card</h3>
+              <p class="project__desc">
+                一套面向人机协作的任务卡片系统:把模糊的需求拆解为
+                可追踪、可交接、可被 Agent 理解的最小单元。<!-- ✏️ 可改 -->
+              </p>
+              <ul class="project__tags" aria-label="项目标签">
+                <li>产品体验</li><li>信息架构</li><li>组件设计</li>
+              </ul>
+              <a class="project__link" href="#">查看项目 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- ✏️ 可改:项目三 -->
+          <article class="project reveal">
+            <a class="project__cover-link" href="#" aria-label="remote Agent 项目详情(链接待补充)">
+              <div class="cover cover--agent" role="img" aria-label="remote Agent 封面视觉"></div>
+            </a>
+            <div class="project__body">
+              <span class="project__index">Feature 03</span>
+              <h3 class="project__title">remote Agent</h3>
+              <p class="project__desc">
+                远程 Agent 协作体验设计:让用户在异步场景中
+                依然能感知 Agent 的进度、意图与边界。<!-- ✏️ 可改 -->
+              </p>
+              <ul class="project__tags" aria-label="项目标签">
+                <li>Agent UX</li><li>流程设计</li><li>AIGC</li>
+              </ul>
+              <a class="project__link" href="#">查看项目 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="section__inner">
+        <header class="section__head reveal">
+          <span class="section__folio">P.04</span>
+          <h2 class="section__title">能力 <em>Skills</em></h2>
+        </header>
+
+        <!-- ✏️ 可改:能力标签 -->
+        <ul class="skills reveal" aria-label="能力标签">
+          <li>AI UX</li>
+          <li>Agent 体验设计</li>
+          <li>AIGC 工作流</li>
+          <li>产品体验</li>
+          <li>视觉设计</li>
+          <li>设计系统</li>
+          <li>内容设计</li>
+          <li>前端协作</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--alt" id="contact">
+      <div class="section__inner">
+        <header class="section__head reveal">
+          <span class="section__folio">P.05</span>
+          <h2 class="section__title">联系 <em>Contact</em></h2>
+        </header>
+
+        <div class="contact reveal">
+          <p class="contact__cta">
+            如果你在做有意思的 AI 产品,<br />或者想聊聊设计与 Agent——欢迎来信。
+          </p>
+          <ul class="contact__list">
+            <!-- ✏️ 可改:邮箱 -->
+            <li>
+              <span class="contact__label">Email</span>
+              <a href="mailto:manaiobject@gmail.com">manaiobject@gmail.com</a>
+            </li>
+            <!-- ✏️ 可改:X 主页(请替换为你的个人主页链接,例如 https://x.com/你的用户名) -->
+            <li>
+              <span class="contact__label">X</span>
+              <a href="https://x.com/home" target="_blank" rel="noopener noreferrer">@NickMa(待替换为主页链接)</a>
+            </li>
+            <!-- ✏️ 可改:GitHub -->
+            <li>
+              <span class="contact__label">GitHub</span>
+              <a href="https://github.com/manaiobject" target="_blank" rel="noopener noreferrer">github.com/manaiobject</a>
+            </li>
+            <!-- ✏️ 可改:微信(占位,后续替换为微信号或二维码) -->
+            <li>
+              <span class="contact__label">WeChat</span>
+              <span class="contact__placeholder">微信号即将更新</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© <span id="year">2026</span> NickMa · 用设计链接万物</span>
+      <span class="footer__colophon">SET IN FRAUNCES &amp; ARCHIVO · BUILT WITH HTML/CSS/JS</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
